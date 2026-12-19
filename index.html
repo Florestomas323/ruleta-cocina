@@ -39,8 +39,6 @@ body[data-theme="navidad"]{
   --btn-bg:#DDB66B; --btn-text:#241B17; --btn-shadow:rgba(221,182,107,.35);
   --card:#1C382D; --card-line:rgba(240,223,190,.14); --card-text:#FFF5E3;
   --gift-box:#921F2B; --gift-box-dk:#6C1520; --gift-ribbon:#DDB66B; --gift-ribbon-dk:#B38E45;
-  --seg-1:#921F2B; --seg-1-ink:#FFF5E3; --seg-2:#FFF5E3; --seg-2-ink:#10281F; --seg-3:#1C382D; --seg-3-ink:#F0DFBE;
-  --hub-bg:#921F2B; --hub-ink:#FFF5E3;
 }
 body[data-theme="normal"]{
   --bg:#F8F3E7; --bg-deep:#EAE2D1; --surface:#FFFDF7; --ivory:#FFFDF7; --champagne:#EAE2D1;
@@ -50,8 +48,6 @@ body[data-theme="normal"]{
   --btn-bg:#33452C; --btn-text:#FFFFFF; --btn-shadow:rgba(51,69,44,.35);
   --card:#FFFDF7; --card-line:rgba(38,56,33,.10); --card-text:#263821;
   --gift-box:#FFFDF7; --gift-box-dk:#EAE2D1; --gift-ribbon:#33452C; --gift-ribbon-dk:#263821;
-  --seg-1:#33452C; --seg-1-ink:#FFFDF7; --seg-2:#FFFDF7; --seg-2-ink:#263821; --seg-3:#879475; --seg-3-ink:#FFFDF7;
-  --hub-bg:#33452C; --hub-ink:#FFFDF7;
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -67,28 +63,10 @@ button{background:none;border:0;cursor:pointer}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- Fondos ---------- */
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-body[data-theme="navidad"] .bg{background:radial-gradient(ellipse 90% 75% at 50% 42%, #1C382D 0%, #10281F 48%, #071811 100%)}
-body[data-theme="navidad"] .bg::before{ /* puntos dorados tenues */
-  content:"";position:absolute;inset:0;opacity:.5;
-  background-image:radial-gradient(rgba(221,182,107,.22) 1px, transparent 1.6px);background-size:34px 34px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, transparent 30%, #000 100%);
-  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, transparent 30%, #000 100%);
-}
-body[data-theme="normal"] .bg{background:linear-gradient(180deg, #FFFDF7 0%, #F8F3E7 45%, #EAE2D1 100%)}
-body[data-theme="normal"] .bg::before{ /* textura lino 3 % */
-  content:"";position:absolute;inset:0;opacity:.03;
-  background-image:
-    repeating-linear-gradient(0deg, #263821 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, #263821 0 1px, transparent 1px 4px);
-}
-.branch{position:absolute;top:-30px;width:min(42vw, 220px);height:auto}
-.branch.left{left:-14px}
-.branch.right{right:-14px;transform:scaleX(-1)}
-.branch .pine{display:none} .branch .olive{display:none}
-body[data-theme="navidad"] .branch .pine{display:inline}
-body[data-theme="normal"] .branch .olive{display:inline}
+/* ---------- Fondos (artes aprobados) ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-position:center top;background-size:cover;background-repeat:no-repeat}
+body[data-theme="navidad"] .bg{background-color:#10281F;background-image:url("fondo-navideno.png")}
+body[data-theme="normal"] .bg{background-color:#F8F3E7;background-image:url("fondo-normal.png")}
 .snow{position:absolute;inset:0;display:none}
 body[data-theme="navidad"] .snow{display:block}
 .snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#FFF5E3;opacity:var(--o);
@@ -110,7 +88,9 @@ body[data-theme="normal"] .brand-mark{color:#FFFDF7}
 .sound{
   min-width:44px;height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
   font-size:12.5px;font-weight:600;color:var(--text-2);border:1px solid var(--line);
+  background:rgba(16,40,31,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
+body[data-theme="normal"] .sound{background:rgba(255,253,247,.78)}
 .sound svg{width:18px;height:18px}
 .sound .on{display:none}
 .sound[aria-pressed="true"] .on{display:block}
@@ -148,6 +128,11 @@ h1,.title{
 .gift .rib{fill:var(--gift-ribbon)} .gift .rib-dk{fill:var(--gift-ribbon-dk)}
 .gift .box-line{stroke:var(--gift-box-dk)}
 body[data-theme="normal"] .gift{filter:drop-shadow(0 18px 24px rgba(38,56,33,.18))}
+.gift-photo{width:min(100%, 360px);aspect-ratio:3/2;object-fit:cover;margin-bottom:18px;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)}
+body[data-theme="navidad"] .gift{display:none}
+body[data-theme="normal"] .gift-photo{display:none}
 .gift-float{animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 .welcome .btn{margin-top:30px}
@@ -171,16 +156,20 @@ body[data-theme="normal"] .gift{filter:drop-shadow(0 18px 24px rgba(38,56,33,.18
 body[data-theme="navidad"] .glow{opacity:1}
 .wheel-shadow{position:absolute;inset:0;border-radius:50%;box-shadow:0 26px 50px -20px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.18)}
 body[data-theme="normal"] .wheel-shadow{box-shadow:0 26px 50px -22px rgba(38,56,33,.45), 0 2px 6px rgba(38,56,33,.12)}
-#wheel{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;will-change:transform}
+/* ruleta.png: el disco ocupa 1597 de 1800 px, centrado; se recorta en círculo para que solo gire el disco */
+.rotor{position:absolute;inset:0;border-radius:50%;overflow:hidden;will-change:transform;transform:rotate(0deg)}
+.rotor img{position:absolute;width:112.712%;height:112.712%;left:-6.356%;top:-6.356%;max-width:none;user-select:none;-webkit-user-drag:none}
+.rotor .hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .pointer{position:absolute;left:50%;top:-16px;width:36px;height:48px;transform:translateX(-50%);transform-origin:50% 12px;z-index:3;
   filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
 .pointer.flick{animation:flick .12s ease-out}
 @keyframes flick{40%{transform:translateX(-50%) rotate(-10deg)}}
 .hub{
   position:absolute;left:50%;top:50%;width:78px;height:78px;transform:translate(-50%,-50%);z-index:2;border-radius:50%;
-  display:grid;place-items:center;background:var(--hub-bg);color:var(--hub-ink);
+  display:grid;place-items:center;color:#241B17;
+  background:radial-gradient(circle at 35% 28%, #F7E6BE 0%, #DDB66B 45%, #A77F36 100%);
   font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;padding-left:.14em;
-  box-shadow:0 0 0 4px var(--gold), 0 0 0 6px rgba(0,0,0,.12), 0 10px 20px rgba(0,0,0,.3), inset 0 2px 6px rgba(255,255,255,.12);
+  box-shadow:0 0 0 3px #F0DFBE, 0 0 0 5px #9C7A3A, 0 10px 22px rgba(0,0,0,.4), inset 0 2px 4px rgba(255,255,255,.55), inset 0 -4px 8px rgba(90,60,20,.35);
   transition:transform .15s ease;
 }
 .hub:active:not(:disabled){transform:translate(-50%,-50%) scale(.95)}
@@ -196,45 +185,43 @@ body[data-theme="normal"] .wheel-shadow{box-shadow:0 26px 50px -22px rgba(38,56,
 .legend-item{display:flex;align-items:center;gap:10px;padding:7px;border-radius:14px;background:var(--card);border:1px solid var(--card-line);min-height:58px}
 .legend-item img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
 .legend-item span{min-width:0;overflow-wrap:anywhere;font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.2;color:var(--card-text)}
-.legend-item i{width:8px;height:8px;border-radius:50%;flex:none;margin-left:auto;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 
 /* ---------- 3) Revelación ---------- */
 .reveal{padding-top:6px}
 .reveal .title{font-size:28px;min-height:2.3em;display:flex;align-items:center;justify-content:center}
-.scene{position:relative;width:min(100%, 360px);height:360px;margin-top:8px}
+.scene{position:relative;width:min(100%, 360px);height:400px;margin-top:8px}
 .caption{margin-top:14px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;color:var(--champagne);min-height:1.5em;opacity:0}
 body[data-theme="normal"] .caption{color:var(--olive)}
-/* Santa */
+/* Santa (santa.png) — 0–0,8 entra · 0,8–1,7 saluda · 1,7–2,8 resplandor en la bolsa · 2,8–4,4 sale el premio · 4,4–5,5 se despide */
 .troupe{position:absolute;inset:0;opacity:0}
-.santa{position:absolute;left:0;bottom:0;width:58%;overflow:visible}
-.santa .arm{transform-box:fill-box;transform-origin:85% 90%}
-.sack{position:absolute;right:0;bottom:0;width:46%;overflow:visible}
-.sack .mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.15)}
-.sack .tie{transform-box:fill-box;transform-origin:50% 50%}
-.sack-glow{position:absolute;right:-4%;bottom:118px;width:56%;aspect-ratio:1;border-radius:50%;opacity:0;
-  background:radial-gradient(circle, rgba(240,223,190,.9) 0%, rgba(221,182,107,.45) 35%, rgba(221,182,107,0) 70%)}
-.emerge{position:absolute;right:0;width:46%;bottom:122px;height:230px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
-.emerge .ph{width:124px;height:124px;border-radius:18px;background:#fff;padding:4px;border:3px solid var(--gold);
-  box-shadow:0 18px 30px -12px rgba(0,0,0,.6);transform:translateY(105%)}
-.emerge .ph img{width:100%;height:100%;object-fit:contain;border-radius:12px}
-.bubble{position:absolute;left:4%;top:0;padding:10px 16px;border-radius:18px 18px 18px 4px;background:var(--ivory);color:#921F2B;
+.santa-photo{position:absolute;right:-12px;bottom:0;height:100%;width:auto;max-width:none;transform-origin:60% 100%;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%);
+  mask-composite:intersect}
+/* la bolsa queda sobre el hombro, ~22 % del ancho de la foto y ~28 % de su alto */
+.sack-glow{position:absolute;width:190px;height:190px;border-radius:50%;opacity:0;pointer-events:none;mix-blend-mode:screen;
+  left:0;top:0;
+  background:radial-gradient(circle, rgba(255,240,200,.95) 0%, rgba(221,182,107,.55) 32%, rgba(221,182,107,0) 70%)}
+.prize-card{position:absolute;left:6px;top:28px;width:128px;height:128px;border-radius:18px;background:#fff;padding:4px;border:3px solid var(--gold);
+  box-shadow:0 18px 30px -12px rgba(0,0,0,.65);opacity:0;
+  transform:translate(var(--fx, 90px), var(--fy, 70px)) scale(.15)}
+.prize-card img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.bubble{position:absolute;left:4%;top:24px;padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--ivory);color:#921F2B;
   font-family:var(--serif);font-weight:700;font-style:italic;font-size:24px;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);
-  opacity:0;transform:scale(.6);transform-origin:0 100%}
+  opacity:0;transform:scale(.6);transform-origin:100% 100%}
 .play-x .troupe{transform:translateX(-110%);animation:enter .8s cubic-bezier(.2,.8,.2,1) 0s forwards, leave .5s ease-in 5.0s forwards}
 @keyframes enter{to{opacity:1;transform:none}}
 @keyframes leave{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-14%)}}
-.play-x .santa .arm{animation:wave .45s ease-in-out .8s 2 alternate, wave .4s ease-in-out 4.4s 2 alternate}
-@keyframes wave{from{transform:rotate(0)}to{transform:rotate(-22deg)}}
+.play-x .santa-photo{animation:greet .45s ease-in-out .8s 2 alternate, greet .4s ease-in-out 4.4s 2 alternate}
+@keyframes greet{from{transform:rotate(0)}to{transform:rotate(-3deg) translateY(-4px)}}
 .play-x .bubble{animation:pop .35s cubic-bezier(.2,1.5,.4,1) .8s forwards, unpop .3s ease 2.6s forwards}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes unpop{from{opacity:1;transform:none}to{opacity:0;transform:scale(.8)}}
-.play-x .sack .mouth{animation:openMouth 1.1s cubic-bezier(.2,.8,.2,1) 1.7s forwards}
-@keyframes openMouth{to{transform:scaleY(1)}}
-.play-x .sack .tie{animation:untie .6s ease 1.7s forwards}
-@keyframes untie{to{opacity:0;transform:translateY(-14px) rotate(25deg)}}
 .play-x .sack-glow{animation:glowIn 1.1s ease 1.7s forwards}
 @keyframes glowIn{to{opacity:1}}
-.play-x .emerge .ph{animation:rise 1.6s cubic-bezier(.2,.9,.25,1) 2.8s forwards}
+.play-x .prize-card{animation:emergeCard 1.6s cubic-bezier(.2,.9,.25,1) 2.8s forwards}
+@keyframes emergeCard{0%{opacity:0;transform:translate(var(--fx, 90px), var(--fy, 70px)) scale(.15)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes rise{to{transform:translateY(0)}}
 .play-x .caption{animation:fadeIn .4s ease 2.8s forwards}
 @keyframes fadeIn{to{opacity:1}}
@@ -265,9 +252,9 @@ body[data-theme="normal"] .caption{color:var(--olive)}
 /* Movimiento reducido: escenas estáticas */
 .static .troupe{opacity:1;transform:none;animation:none!important}
 .static .boxwrap{opacity:1;transform:translateX(-50%);animation:none!important}
-.static .emerge .ph,.static .box-emerge .ph{transform:none;animation:none!important}
-.static .sack .mouth{transform:none;animation:none!important}
-.static .sack .tie,.static .boxsvg .bow,.static .boxsvg .tail,.static .boxsvg .lid{opacity:0;animation:none!important}
+.static .prize-card{opacity:1;transform:none;animation:none!important}
+.static .box-emerge .ph{transform:none;animation:none!important}
+.static .boxsvg .bow,.static .boxsvg .tail,.static .boxsvg .lid{opacity:0;animation:none!important}
 .static .sack-glow{opacity:1;animation:none!important}
 .static .bubble,.static .caption{opacity:1;transform:none;animation:none!important}
 .static .particles{display:none}
@@ -298,8 +285,6 @@ footer{padding-top:22px;text-align:center;font-size:11.5px;color:var(--text-2);o
 <body data-theme="normal">
 
 <div class="bg" aria-hidden="true">
-  <svg class="branch left" id="branchL" viewBox="0 0 240 150"></svg>
-  <svg class="branch right" id="branchR" viewBox="0 0 240 150"></svg>
   <div class="snow" id="snow"></div>
 </div>
 
@@ -336,6 +321,7 @@ footer{padding-top:22px;text-align:center;font-size:11.5px;color:var(--text-2);o
         <rect class="rib-dk" x="102" y="46" width="16" height="14" rx="5"/>
         <path class="rib" d="M104 58 92 82l10-2 4 9 6-31Z"/><path class="rib" d="M116 58l12 24-10-2-4 9-6-31Z"/>
       </svg>
+      <img class="gift-photo" id="giftPhoto" alt="" decoding="async">
       <h1 id="wTitle">¡Tenemos una sorpresa para ti!</h1>
       <p class="subtitle" id="wSub">Gira nuestra ruleta y descubre un regalo especial para tu cocina.</p>
       <div class="notice" id="badLink" hidden>Tu enlace está incompleto. Regresa al chat para solicitar uno nuevo.</div>
@@ -350,7 +336,10 @@ footer{padding-top:22px;text-align:center;font-size:11.5px;color:var(--text-2);o
       <div class="stage" id="stage">
         <div class="glow" aria-hidden="true"></div>
         <div class="wheel-shadow" aria-hidden="true"></div>
-        <canvas id="wheel" role="img" aria-label="Ruleta con 6 premios. El tamaño de cada sección corresponde a su probabilidad."></canvas>
+        <div class="rotor" id="wheel" role="img" aria-label="Ruleta con 6 premios: Utensilios, Cuchillo, Espumador, Tazas de café, 3 tazones y Tabla.">
+          <img src="ruleta.png" alt="" decoding="async" draggable="false">
+          <svg class="hl" viewBox="0 0 100 100" aria-hidden="true"><path id="hlPath" d="" fill="none" stroke="#F0DFBE" stroke-width="1.4" stroke-linejoin="round" style="filter:drop-shadow(0 0 1.5px #DDB66B)"/><path id="hlPath2" d="" fill="none" stroke="#DDB66B" stroke-width=".8" stroke-linejoin="round"/></svg>
+        </div>
         <svg class="pointer" id="pointer" viewBox="0 0 36 48" aria-hidden="true">
           <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0DFBE"/><stop offset=".5" stop-color="#DDB66B"/><stop offset="1" stop-color="#9C7A3A"/></linearGradient></defs>
           <path d="M18 47 3.6 19.5A15.8 15.8 0 1 1 32.4 19.5Z" fill="url(#pg)"/>
@@ -376,51 +365,9 @@ footer{padding-top:22px;text-align:center;font-size:11.5px;color:var(--text-2);o
       <div class="scene" id="scene">
         <!-- Escena navideña: Santa y su bolsa -->
         <div class="troupe" id="troupe" aria-hidden="true">
+          <img class="santa-photo" id="santaImg" alt="" decoding="async">
           <div class="sack-glow"></div>
-          <svg class="sack" viewBox="0 0 160 170">
-            <defs>
-              <radialGradient id="sackG" cx=".38" cy=".38" r=".75"><stop offset="0" stop-color="#B42736"/><stop offset=".6" stop-color="#921F2B"/><stop offset="1" stop-color="#5A1019"/></radialGradient>
-            </defs>
-            <path d="M28 40C2 74 4 160 80 166c76-6 78-92 52-126Z" fill="url(#sackG)"/>
-            <path d="M40 62c-12 30-10 72 10 92M120 62c12 30 10 72-10 92M80 52v108" stroke="#DDB66B" stroke-width="2.2" stroke-dasharray="5 5" fill="none" stroke-linecap="round" opacity=".85"/>
-            <path d="M54 110c8 6 44 6 52 0" stroke="#5A1019" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
-            <ellipse class="mouth" cx="80" cy="40" rx="54" ry="13" fill="#3A0910"/>
-            <path d="M26 40c10 9 98 9 108 0" stroke="#DDB66B" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <g class="tie"><path d="M60 34c-8-14 4-22 20-10 16-12 28-4 20 10" stroke="#DDB66B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="80" cy="30" r="5" fill="#DDB66B"/></g>
-          </svg>
-          <div class="emerge"><div class="ph"><img id="santaPrize" alt=""></div></div>
-          <svg class="santa" viewBox="0 0 210 280">
-            <defs>
-              <radialGradient id="velvet" cx=".42" cy=".35" r=".8"><stop offset="0" stop-color="#C8303F"/><stop offset=".55" stop-color="#921F2B"/><stop offset="1" stop-color="#5C0F19"/></radialGradient>
-              <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E2D6"/></linearGradient>
-              <radialGradient id="skin" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#F6D3B8"/><stop offset="1" stop-color="#E3AE8C"/></radialGradient>
-            </defs>
-            <path d="M58 262h40v16H50c0-9 2-16 8-16Z" fill="#1E1614"/><path d="M112 262h40c6 0 8 7 8 16h-48Z" fill="#1E1614"/>
-            <path d="M40 266c-6-70 12-118 65-122 53 4 71 52 65 122Z" fill="url(#velvet)"/>
-            <path d="M40 252c40 10 90 10 130 0v14H40Z" fill="url(#fur)"/>
-            <rect x="97" y="150" width="16" height="104" fill="url(#fur)"/>
-            <rect x="44" y="214" width="122" height="15" rx="3" fill="#1E1614"/>
-            <rect x="94" y="210" width="22" height="23" rx="4" fill="none" stroke="#DDB66B" stroke-width="4"/>
-            <path d="M160 178c18 10 30 28 36 44" stroke="url(#velvet)" stroke-width="24" stroke-linecap="round" fill="none"/>
-            <path d="M188 214l14 14" stroke="url(#fur)" stroke-width="26" stroke-linecap="round"/>
-            <circle cx="204" cy="234" r="11" fill="#1E1614"/>
-            <g class="arm">
-              <path d="M52 176c-20-6-32-26-34-52" stroke="url(#velvet)" stroke-width="24" stroke-linecap="round" fill="none"/>
-              <path d="M18 132l-2-14" stroke="url(#fur)" stroke-width="26" stroke-linecap="round"/>
-              <circle cx="15" cy="104" r="12" fill="#1E1614"/>
-            </g>
-            <circle cx="105" cy="96" r="40" fill="url(#skin)"/>
-            <path d="M62 92c-6 26 0 58 18 76 8 8 16 12 25 12s17-4 25-12c18-18 24-50 18-76-8 14-24 20-43 20s-35-6-43-20Z" fill="url(#fur)"/>
-            <path d="M74 140c6 10 14 16 20 18M136 140c-6 10-14 16-20 18M90 160c4 6 10 10 15 10s11-4 15-10" stroke="#DCD3C4" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <path d="M105 112c-6-8-24-10-32-2 6 8 22 10 32 2Zm0 0c6-8 24-10 32-2-6 8-22 10-32 2Z" fill="#FFFFFF"/>
-            <ellipse cx="105" cy="106" rx="8" ry="6.5" fill="#D9897A"/>
-            <path d="M88 92c3-4 8-4 11 0M111 92c3-4 8-4 11 0" stroke="#3A2620" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M84 82c5-4 11-4 16-1M110 81c5-3 11-3 16 1" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="80" cy="104" r="7" fill="#E8907F" opacity=".45"/><circle cx="130" cy="104" r="7" fill="#E8907F" opacity=".45"/>
-            <path d="M62 70c2-40 44-60 82-44 22 10 32 30 40 58-10-6-20-6-26 0-8-24-26-36-48-32-22 4-38 12-48 18Z" fill="url(#velvet)"/>
-            <rect x="60" y="60" width="92" height="20" rx="10" fill="url(#fur)"/>
-            <circle cx="182" cy="88" r="13" fill="url(#fur)"/>
-          </svg>
+          <div class="prize-card"><img id="santaPrize" alt=""></div>
           <div class="bubble" aria-hidden="true">¡Jo, jo, jo!</div>
         </div>
         <!-- Escena normal: caja crema con cinta oliva -->
@@ -486,7 +433,8 @@ var PRIZES = {
   'tabla':      { name: 'Tabla',         weight: 5,  image: 'tabla.jpg',      line: '¡Ganaste una tabla de cocina!' }
 };
 // Orden en la ruleta (intercala secciones grandes y pequeñas)
-var WHEEL_ORDER = ['utensilios', 'tazas-cafe', 'cuchillo', 'tazones', 'espumador', 'tabla'];
+// Orden de ruleta.png en sentido horario desde arriba: 6 franjas iguales de 60°
+var WHEEL_ORDER = ['utensilios', 'cuchillo', 'espumador', 'tazas-cafe', 'tazones', 'tabla'];
 var LEGEND_ORDER = ['utensilios', 'cuchillo', 'espumador', 'tazas-cafe', 'tazones', 'tabla'];
 var WHATSAPP = 'https://wa.me/16823811576?text=';
 var TIMEZONE = 'America/Chicago';
@@ -497,13 +445,8 @@ var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: 
 var $ = function (id) { return document.getElementById(id); };
 var body = document.body;
 
-/* Secciones proporcionales a la probabilidad */
-var SEGMENTS = [], acc = 0;
-WHEEL_ORDER.forEach(function (id, k) {
-  var span = PRIZES[id].weight * 3.6;
-  SEGMENTS.push({ id: id, start: acc, end: acc + span, color: (k % 3) + 1 });
-  acc += span;
-});
+/* Franjas visuales de la imagen (60° cada una). Las probabilidades son internas (PRIZES[].weight). */
+var SEGMENTS = WHEEL_ORDER.map(function (id, k) { return { id: id, start: k * 60, end: (k + 1) * 60 }; });
 
 /* =====================================================================
    TEMA POR FECHA (zona America/Chicago), con cambio automático
@@ -532,8 +475,7 @@ function applyTheme(t) {
   $('wSub').textContent = x ? 'Gira nuestra ruleta y descubre qué sorpresa tenemos preparada para tu cocina.'
                             : 'Gira nuestra ruleta y descubre un regalo especial para tu cocina.';
   if (x && !reduceMotion) makeSnow();
-  drawWheel();
-  renderLegendDots();
+  var gp = $('giftPhoto'); if (x && !gp.getAttribute('src')) gp.src = 'regalo.png';
 }
 // Revisión periódica: el tema cambia solo a medianoche de Chicago, sin republicar
 function checkTheme() { if (!busy) applyTheme(themeForToday()); }
@@ -555,38 +497,6 @@ function makeSnow() {
     snow.appendChild(f);
   }
 }
-
-/* Ramas decorativas: pino (Navidad) y olivo (normal) */
-(function branches() {
-  var NS = 'http://www.w3.org/2000/svg';
-  function el(name, attrs) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
-  function stem(t) { return { x: 8 + t * 200, y: 10 + Math.sin(t * 2.6) * 34 + t * 40 }; }
-  function stemPath() { var d = 'M8 10'; for (var t = 0.05; t <= 1.001; t += 0.05) { var p = stem(t); d += ' L' + p.x.toFixed(1) + ' ' + p.y.toFixed(1); } return d; }
-  [$('branchL'), $('branchR')].forEach(function (svg) {
-    var pine = el('g', { 'class': 'pine', opacity: '.42' });
-    pine.appendChild(el('path', { d: stemPath(), stroke: '#3F6B4C', 'stroke-width': '3', fill: 'none', 'stroke-linecap': 'round' }));
-    for (var i = 2; i < 58; i++) {
-      var tt = i / 60, a = stem(tt), len = 26 * (1 - tt * 0.55);
-      [-1, 1].forEach(function (side) {
-        var ang = side * (0.9 + (i % 3) * 0.08) + 0.35;
-        pine.appendChild(el('line', { x1: a.x, y1: a.y, x2: (a.x + Math.cos(ang) * len).toFixed(1), y2: (a.y + Math.sin(ang) * len).toFixed(1),
-          stroke: i % 2 ? '#2C5640' : '#3F6B4C', 'stroke-width': '2', 'stroke-linecap': 'round' }));
-      });
-    }
-    [[0.42, '#921F2B'], [0.7, '#DDB66B']].forEach(function (b) {
-      var p = stem(b[0]); pine.appendChild(el('circle', { cx: p.x, cy: p.y + 16, r: '6', fill: b[1], opacity: '.9' }));
-    });
-    var olive = el('g', { 'class': 'olive', opacity: '.32' });
-    olive.appendChild(el('path', { d: stemPath(), stroke: '#6E7C5C', 'stroke-width': '2', fill: 'none', 'stroke-linecap': 'round' }));
-    for (i = 1; i < 14; i++) {
-      var q = stem(i / 14), rot = (i % 2 ? 50 : -50) + 20;
-      olive.appendChild(el('ellipse', { cx: q.x, cy: q.y, rx: '15', ry: '5', fill: i % 3 ? '#879475' : '#6E7C5C',
-        transform: 'rotate(' + rot + ' ' + q.x + ' ' + q.y + ') translate(14 0)' }));
-    }
-    var o = stem(0.55); olive.appendChild(el('ellipse', { cx: o.x + 6, cy: o.y + 18, rx: '5', ry: '6.5', fill: '#33452C' }));
-    svg.appendChild(pine); svg.appendChild(olive);
-  });
-})();
 
 /* =====================================================================
    CÓDIGO (?c=CODIGO) — nada se guarda
@@ -659,89 +569,23 @@ LEGEND_ORDER.forEach(function (id) {
   var item = document.createElement('div'); item.className = 'legend-item';
   var im = document.createElement('img'); im.src = p.image; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
   var t = document.createElement('span'); t.textContent = p.name;
-  var dot = document.createElement('i'); dot.setAttribute('data-id', id);
-  item.appendChild(im); item.appendChild(t); item.appendChild(dot); legend.appendChild(item);
+  item.appendChild(im); item.appendChild(t); legend.appendChild(item);
 });
-function renderLegendDots() {
-  var cs = getComputedStyle(body);
-  SEGMENTS.forEach(function (s) {
-    var d = legend.querySelector('i[data-id="' + s.id + '"]');
-    if (d) d.style.background = cs.getPropertyValue('--seg-' + s.color).trim();
-  });
-}
-
 /* =====================================================================
-   RULETA (canvas, secciones proporcionales)
+   RULETA (imagen ruleta.png que gira completa)
    ===================================================================== */
-var canvas = $('wheel'), ctx = canvas.getContext('2d');
-var rotation = 0, highlight = null;
-function cssVar(n) { return getComputedStyle(body).getPropertyValue(n).trim(); }
-function rad(d) { return (d - 90) * Math.PI / 180; }
-
-function drawWheel() {
-  var size = canvas.getBoundingClientRect().width;
-  if (!size) return;
-  var dpr = Math.min(window.devicePixelRatio || 1, 3);
-  canvas.width = Math.round(size * dpr); canvas.height = Math.round(size * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size, size);
-  var c = size / 2, R = c, ring = 7, r = R - ring, hubR = 39;
-  var gold = cssVar('--gold');
-
-  // Borde dorado de 7 px
-  var g = ctx.createLinearGradient(0, 0, size, size);
-  g.addColorStop(0, '#F0DFBE'); g.addColorStop(.45, gold); g.addColorStop(1, '#8E6E32');
-  ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-
-  SEGMENTS.forEach(function (s) {
-    ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, rad(s.start), rad(s.end)); ctx.closePath();
-    ctx.fillStyle = cssVar('--seg-' + s.color); ctx.fill();
-  });
-  var shade = ctx.createRadialGradient(c, c, r * .35, c, c, r);
-  shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.12)');
-  ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 2); ctx.fillStyle = shade; ctx.fill();
-
-  ctx.strokeStyle = gold; ctx.lineWidth = 1.5;
-  SEGMENTS.forEach(function (s) {
-    var a = rad(s.start);
-    ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r); ctx.stroke();
-  });
-
-  // Nombres en sentido radial; el tamaño se ajusta al ancho de cada sección
-  SEGMENTS.forEach(function (s) {
-    var span = s.end - s.start, mid = (s.start + s.end) / 2;
-    var inner = hubR + 10, outer = r - 12, len = outer - inner, center = (inner + outer) / 2;
-    var chord = 2 * center * Math.sin(Math.min(span, 120) / 2 * Math.PI / 180);
-    var fs = Math.min(15, chord * 0.5, r * 0.1);
-    var label = PRIZES[s.id].name;
-    ctx.save(); ctx.translate(c, c); ctx.rotate(rad(mid));
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    while (true) {
-      ctx.font = '700 ' + fs.toFixed(1) + 'px "DM Sans", -apple-system, "Segoe UI", sans-serif';
-      if (ctx.measureText(label).width <= len || fs <= 8) break;
-      fs -= 0.5;
-    }
-    ctx.fillStyle = cssVar('--seg-' + s.color + '-ink');
-    ctx.fillText(label, center, 0);
-    ctx.restore();
-  });
-
-  // Ganador resaltado con contorno dorado
-  if (highlight) {
-    SEGMENTS.forEach(function (s) {
-      if (s.id === highlight) return;
-      ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, rad(s.start), rad(s.end)); ctx.closePath();
-      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill();
-    });
-    var w = SEGMENTS.filter(function (s) { return s.id === highlight; })[0];
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r - 2.5, rad(w.start), rad(w.end)); ctx.closePath();
-    ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#F0DFBE';
-    ctx.shadowColor = gold; ctx.shadowBlur = 14; ctx.stroke();
-    ctx.lineWidth = 3; ctx.strokeStyle = gold; ctx.shadowBlur = 0; ctx.stroke();
-    ctx.restore();
+var rotor = $('wheel');
+var rotation = 0;
+// Contorno dorado sobre la franja ganadora (gira junto con la imagen)
+function setHighlight(id) {
+  var d = '';
+  if (id) {
+    var s = SEGMENTS.filter(function (x) { return x.id === id; })[0], R = 49.2;
+    var p = function (deg) { var a = (deg - 90) * Math.PI / 180; return (50 + Math.cos(a) * R).toFixed(2) + ' ' + (50 + Math.sin(a) * R).toFixed(2); };
+    d = 'M50 50 L' + p(s.start) + ' A' + R + ' ' + R + ' 0 0 1 ' + p(s.end) + ' Z';
   }
+  $('hlPath').setAttribute('d', d); $('hlPath2').setAttribute('d', d);
 }
-var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawWheel, 120); });
 
 function wheelAngleAtPointer(rot) { return ((-rot % 360) + 360) % 360; }
 function segmentAt(rot) {
@@ -786,7 +630,7 @@ function setup() {
 $('startBtn').addEventListener('click', function () {
   if (BAD_LINK) return;
   show('sWheel');
-  requestAnimationFrame(drawWheel);
+  if (theme === 'navidad') { var pre = new Image(); pre.src = 'santa.png'; }   // precarga para la revelación
 });
 
 function spin() {
@@ -828,7 +672,7 @@ function animateSpin(win) {
   function done() {
     if (finished) return; finished = true;
     rotation = (start + D) % 360;
-    canvas.style.transform = 'rotate(' + rotation + 'deg)';
+    rotor.style.transform = 'rotate(' + rotation + 'deg)';
     landed(win);
   }
   var guard = setTimeout(done, dur + 2000);               // si la animación se detiene, el premio igual llega
@@ -836,7 +680,7 @@ function animateSpin(win) {
     if (finished) return;
     var t = Math.min(dur, now - t0) / 1000;
     var rot = start + pos(t);
-    canvas.style.transform = 'rotate(' + rot + 'deg)';
+    rotor.style.transform = 'rotate(' + rot + 'deg)';
     var sid = segmentAt(rot).id;
     if (sid !== last) {
       last = sid;
@@ -850,7 +694,7 @@ function animateSpin(win) {
 }
 
 function landed(win) {
-  highlight = win; drawWheel();
+  setHighlight(win);
   $('rTitle').textContent = '¡Ya tenemos tu regalo!';
   if (soundOn) chime();
   if (!reduceMotion && navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
@@ -869,6 +713,7 @@ function reveal(win) {
     $('vTitle').textContent = x ? '¡Jo, jo, jo!' : '¡Una sorpresa especial para tu cocina!';
     $('caption').textContent = x ? '¡Mira lo que tengo para ti!' : '';
     $('santaPrize').src = p.image; $('santaPrize').alt = p.name;
+    if (x) { $('santaImg').src = 'santa.png'; placeCard(); }
     $('boxPrize').src = p.image; $('boxPrize').alt = p.name;
     if (!x) makeParticles();
     show('sReveal');
@@ -881,6 +726,18 @@ function reveal(win) {
   } catch (e) {
     clearTimeout(failsafe); showResult(win);
   }
+}
+// La foto del premio sale desde la bolsa (sobre el hombro de Santa) hasta su sitio
+function placeCard() {
+  var scene = $('scene').getBoundingClientRect();
+  var h = scene.height, w = h * 2 / 3;                         // santa.png es 2:3
+  var left = scene.width + 12 - w;                            // right:-12px
+  var sackX = left + w * 0.22, sackY = h * 0.28;
+  var card = document.querySelector('.prize-card');
+  card.style.setProperty('--fx', (sackX - (6 + 64)).toFixed(0) + 'px');
+  card.style.setProperty('--fy', (sackY - (28 + 64)).toFixed(0) + 'px');
+  var glow = document.querySelector('.sack-glow');
+  glow.style.left = (sackX - 95) + 'px'; glow.style.top = (sackY - 95) + 'px'; glow.style.right = 'auto';
 }
 function makeParticles() {
   var box = $('particles'); box.innerHTML = '';
@@ -935,7 +792,6 @@ function showConsumed() {
 }
 
 setup();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWheel);
 
 // Solo lectura, para verificación. No guarda ni envía nada.
 window.Ruleta = { prizes: PRIZES, segments: SEGMENTS, pick: pickPrize, theme: function () { return theme; }, code: CODE };
